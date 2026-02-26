@@ -94,10 +94,11 @@ export const load: PageLoad = async ({ params }) => {
 
     return {
         content: post.default,
-        title: currentTitle || params.slug,
+        title: (post.metadata.title as string) || params.slug,
         date: (post.metadata.date as string) || '',
         description: (post.metadata.description as string) || '',
         tags: (post.metadata.tags as string[]) || [],
+        coverImage: (post.metadata.coverImage as string) || undefined,
         outgoing,
         incoming
     };

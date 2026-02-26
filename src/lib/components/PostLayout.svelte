@@ -15,6 +15,7 @@
 		children?: import("svelte").Snippet;
 		incoming?: LinkItem[];
 		outgoing?: LinkItem[];
+		coverImage?: string;
 	}
 
 	let {
@@ -25,6 +26,7 @@
 		children,
 		incoming = [],
 		outgoing = [],
+		coverImage,
 	}: Props = $props();
 
 	interface TocItem {
@@ -148,6 +150,12 @@
 				</div>
 			{/if}
 		</header>
+
+		{#if coverImage}
+			<div class="cover-image-container">
+				<img src={coverImage} alt={title} class="cover-image" />
+			</div>
+		{/if}
 
 		<div class="prose">
 			{@render children?.()}
@@ -278,6 +286,19 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;
+	}
+
+	.cover-image-container {
+		margin-bottom: 2rem;
+	}
+
+	.cover-image {
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-md);
+		max-height: 450px;
+		object-fit: cover;
+		display: block;
 	}
 
 	.tag {

@@ -5,6 +5,7 @@ description: "Welcome to my new blog — built with SvelteKit, powered by Markdo
 tags:
   - meta
   - intro
+coverImage: /images/hero.png
 published: true
 ---
 
@@ -19,6 +20,8 @@ As a data engineer, I spend most of my time building things that are invisible t
 - **Document what I learn** so future-me doesn't have to re-discover things
 - **Share techniques** that might help other engineers
 - **Reflect** on the non-technical side of the work
+
+![Blog Hero Image](/images/hero.png)
 
 ## The Tech Stack
 

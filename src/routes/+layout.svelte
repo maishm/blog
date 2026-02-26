@@ -2,11 +2,9 @@
 	import "../app.css";
 	import ThemeToggle from "$lib/components/ThemeToggle.svelte";
 	import { page } from "$app/state";
-	import { goto } from "$app/navigation";
 
 	let { children } = $props();
 	let mobileMenuOpen = $state(false);
-	let navSearchQuery = $state("");
 
 	const navLinks = [
 		{ href: "/writing", label: "Writing" },
@@ -16,12 +14,6 @@
 	function isActive(href: string): boolean {
 		if (href === "/") return page.url.pathname === "/";
 		return page.url.pathname.startsWith(href);
-	}
-
-	function handleSearch(e: KeyboardEvent) {
-		if (e.key === "Enter" && navSearchQuery.trim()) {
-			goto(`/writing?q=${encodeURIComponent(navSearchQuery.trim())}`);
-		}
 	}
 </script>
 
@@ -43,34 +35,6 @@
 						{link.label}
 					</a>
 				{/each}
-				<div class="nav-search">
-					<svg
-						class="nav-search-icon"
-						xmlns="http://www.w3.org/2000/svg"
-						width="13"
-						height="13"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-					>
-						<circle cx="11" cy="11" r="8" /><line
-							x1="21"
-							y1="21"
-							x2="16.65"
-							y2="16.65"
-						/>
-					</svg>
-					<input
-						type="text"
-						class="nav-search-input"
-						placeholder="Search..."
-						bind:value={navSearchQuery}
-						onkeydown={handleSearch}
-					/>
-				</div>
 				<ThemeToggle />
 			</nav>
 
@@ -207,43 +171,6 @@
 	.nav-link.active {
 		color: var(--accent);
 		background: var(--accent-dim);
-	}
-
-	/* Nav Search */
-	.nav-search {
-		position: relative;
-		display: flex;
-		align-items: center;
-		margin-left: 0.5rem;
-	}
-
-	.nav-search-icon {
-		position: absolute;
-		left: 0.5rem;
-		color: var(--text-muted);
-		pointer-events: none;
-	}
-
-	.nav-search-input {
-		width: 140px;
-		padding: 0.3rem 0.5rem 0.3rem 1.7rem;
-		border: 1px solid var(--border);
-		border-radius: var(--radius-sm);
-		background: var(--bg-surface);
-		color: var(--text-primary);
-		font-size: 0.78rem;
-		font-family: inherit;
-		outline: none;
-		transition: all var(--transition-fast);
-	}
-
-	.nav-search-input::placeholder {
-		color: var(--text-muted);
-	}
-
-	.nav-search-input:focus {
-		border-color: var(--accent);
-		width: 200px;
 	}
 
 	/* ===== Hamburger ===== */

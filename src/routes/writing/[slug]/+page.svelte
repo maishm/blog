@@ -21,4 +21,8 @@
     let { data }: Props = $props();
 </script>
 
-<data.content incoming={data.incoming} outgoing={data.outgoing} />
+<data.content
+    incoming={data.incoming}
+    outgoing={data.outgoing}
+    coverImage={data.coverImage}
+/>
